@@ -1,0 +1,139 @@
+/* Atelier smalt : cobalt #003399 sur crème, Cormorant Garamond (titres) + Work Sans (texte) */
+
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url("fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/work-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/work-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Work Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/work-sans-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --cobalt: #003399;
+  --cobalt-doux: rgba(0, 51, 153, 0.72);
+  --cobalt-trait: rgba(0, 51, 153, 0.16);
+  --creme: #F7F3EA;
+  --papier: #FFFDF8;
+  --titre: "Cormorant Garamond", Georgia, serif;
+  --texte: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--cobalt);
+  font-family: var(--texte);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+html, body { overflow-x: clip; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 6px; }
+
+.conteneur { width: min(100% - 2.5rem, 62rem); margin-inline: auto; }
+
+/* En-tête */
+.entete {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(247, 243, 234, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--cobalt-trait);
+}
+.entete .conteneur { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.75rem; }
+.entete .logo img { width: 9.5rem; }
+.menu { display: flex; gap: 1.5rem; flex-wrap: wrap; justify-content: flex-end; font-weight: 500; font-size: 0.95rem; }
+.menu a { text-decoration: none; padding-block: 0.25rem; border-bottom: 2px solid transparent; }
+.menu a:hover { border-bottom-color: var(--cobalt); }
+
+/* Sections */
+section { padding-block: 4.5rem; position: relative; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 600; line-height: 1.1; margin: 0 0 1rem; }
+h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); }
+h2 { font-size: clamp(2rem, 5vw, 2.9rem); }
+h3 { font-size: 1.6rem; }
+.surtitre { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; margin: 0 0 0.75rem; }
+.chapo { font-size: 1.15rem; color: var(--cobalt-doux); max-width: 38rem; }
+
+/* Accueil */
+.accueil { text-align: center; padding-block: 5rem 4rem; }
+.accueil .chapo { margin-inline: auto; }
+.bio { font-family: var(--titre); font-style: italic; font-weight: 500; font-size: clamp(1.35rem, 3.2vw, 1.75rem); margin: 0 auto 1.25rem; max-width: 36rem; }
+.actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+
+.bouton {
+  display: inline-block; text-decoration: none; font-weight: 600;
+  padding: 0.85rem 1.6rem; border-radius: 999px; border: 2px solid var(--cobalt);
+  transition: background-color 0.2s, color 0.2s;
+}
+.bouton.plein { background: var(--cobalt); color: var(--creme); }
+.bouton.plein:hover { background: transparent; color: var(--cobalt); }
+.bouton.vide { background: transparent; color: var(--cobalt); }
+.bouton.vide:hover { background: var(--cobalt); color: var(--creme); }
+
+/* Cadeau du mois */
+.cadeau .carte {
+  background: var(--cobalt); color: var(--creme);
+  border-radius: 2rem; padding: clamp(2rem, 5vw, 3.5rem);
+  position: relative; overflow: hidden;
+}
+.cadeau .carte p { max-width: 34rem; }
+.cadeau .date { display: inline-block; font-weight: 600; border: 1px solid rgba(247, 243, 234, 0.5); border-radius: 999px; padding: 0.3rem 0.9rem; font-size: 0.9rem; margin-bottom: 1.25rem; }
+.cadeau .bouton.plein { background: var(--creme); color: var(--cobalt); border-color: var(--creme); }
+.cadeau .bouton.plein:hover { background: transparent; color: var(--creme); }
+
+/* Dernières vidéos */
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+.video {
+  display: block; text-decoration: none;
+  background: var(--papier); border: 1px solid var(--cobalt-trait); border-radius: 1.5rem;
+  padding: 1.5rem; transition: border-color 0.2s, transform 0.2s;
+}
+.video:hover { border-color: var(--cobalt); transform: translateY(-2px); }
+.video .theme { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cobalt-doux); }
+.video h3 { margin: 0.5rem 0; }
+.video p { margin: 0; color: var(--cobalt-doux); font-size: 0.95rem; }
+.video .voir { display: inline-block; margin-top: 1rem; font-weight: 600; }
+
+/* Me suivre */
+.suivre { text-align: center; }
+.suivre .chapo { margin-inline: auto; }
+.reseaux { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.75rem; }
+.reseaux .bouton span { font-weight: 400; opacity: 0.8; }
+
+/* Motifs décoratifs (formes Matisse en cobalt) */
+.motif { position: absolute; pointer-events: none; z-index: -1; opacity: 0.9; }
+.motif-1 { width: 9rem; top: 3rem; left: -3rem; }
+.motif-2 { width: 7rem; bottom: 1rem; right: -2rem; transform: rotate(18deg); }
+.cadeau .motif-carte { position: absolute; width: 11rem; right: -2.5rem; bottom: -2.5rem; opacity: 0.25; filter: brightness(0) invert(1); }
+
+/* Pied de page */
+.pied { background: var(--cobalt); color: var(--creme); border-radius: 2.5rem 2.5rem 0 0; padding-block: 3rem 2rem; margin-top: 2rem; }
+.pied .conteneur { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: flex-start; }
+.pied img { width: 7rem; margin-bottom: 0.75rem; }
+.pied p { margin: 0; max-width: 22rem; opacity: 0.85; font-size: 0.95rem; }
+.pied nav { display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.95rem; }
+.pied nav a { text-decoration: none; opacity: 0.9; }
+.pied nav a:hover { text-decoration: underline; opacity: 1; }
+.pied .copyright { width: 100%; font-size: 0.85rem; opacity: 0.6; margin-top: 1rem; }
+
+/* Pages légales */
+.legal { padding-block: 3.5rem; max-width: 46rem; }
+.legal h2 { font-size: 1.8rem; margin-top: 2.5rem; }
+.legal p, .legal li { color: var(--cobalt-doux); }
+.a-completer { background: #fff3c4; color: #5a4300; padding: 0 0.3rem; border-radius: 4px; }
+
+@media (max-width: 640px) {
+  .entete .conteneur { flex-direction: column; gap: 0.5rem; }
+  .menu { justify-content: center; gap: 1rem; }
+  section { padding-block: 3.5rem; }
+  .motif-1 { width: 5rem; top: 1rem; left: -2.5rem; opacity: 0.5; }
+  .motif-2 { width: 5rem; }
+  .cadeau .motif-carte { width: 7rem; right: -2rem; bottom: -2rem; opacity: 0.15; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
